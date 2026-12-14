@@ -5,3 +5,7 @@ entrypoint = "./functions/og-stamp/index.ts"
 [functions.resolve-bakery-coords]
 verify_jwt = true
 entrypoint = "./functions/resolve-bakery-coords/index.ts"
+
+[functions.delete-account]
+verify_jwt = true
+entrypoint = "./functions/delete-account/index.ts"
