@@ -1612,3 +1612,28 @@ a{ color:var(--accent-text); }
   .pil-panel-actions .pil-limit-notice{flex-basis:100%;}
   .pil-footnote{order:2;padding:0 2px;font-size:.66rem;line-height:1.4;}
 }
+
+/* 회원탈퇴 — 프로필 편집 하단 링크 + 확인 모달(auth-modal 재사용) + 홈 완료 안내 */
+.delete-account-link{
+  align-self:flex-end; margin-top:6px; padding:4px 2px;
+  border:none; background:none; color:var(--muted); font-size:.78rem; text-decoration:underline;
+}
+.delete-account-link:disabled{ opacity:.5; }
+.delete-account-list{
+  margin:0; padding:14px 16px 14px 30px; width:100%; box-sizing:border-box;
+  background:rgba(255,255,255,.55); border-radius:14px;
+  font-size:.85rem; color:var(--brown); line-height:1.7;
+}
+.delete-account-check{ display:flex; align-items:center; gap:8px; align-self:flex-start; font-size:.88rem; color:var(--brown); font-weight:600; }
+.delete-account-check input{ width:18px; height:18px; accent-color:#C84B3C; }
+.delete-account-error{ margin:0; align-self:flex-start; }
+.delete-account-actions{ display:flex; gap:10px; width:100%; }
+.delete-account-actions > button{ flex:1; }
+.danger-btn{ border:none; background:#C84B3C; color:#fff; font-weight:700; padding:10px 18px; border-radius:999px; }
+.danger-btn:disabled{ background:#E3B9B2; cursor:not-allowed; }
+.account-deleted-notice{
+  position:fixed; top:84px; left:50%; transform:translateX(-50%); z-index:150;
+  margin:0; padding:10px 20px; border-radius:999px;
+  background:var(--brown); color:#fff; font-size:.9rem; font-weight:600;
+  box-shadow:0 10px 30px rgba(74,53,32,.25);
+}
