@@ -6,7 +6,8 @@
 // 자동 주입:      SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 //
 // 사용자 식별은 Authorization 헤더의 JWT 로만 한다 — 본문의 user id 는 받지 않는다.
-// anon 키도 서명은 유효한 JWT 라 verify_jwt 를 통과하지만, /auth/v1/user 가 사용자 없음(4xx)을 주므로 401 이 된다.
+// 게이트웨이 verify_jwt 는 끈다(config.toml) — 인증은 여기서 /auth/v1/user 로 직접 한다.
+// 헤더 없음·anon/publishable 키·위조 토큰은 모두 /auth/v1/user 가 4xx 를 주므로 401 이 되고 아무 것도 지우지 않는다.
 import { isKakaoUnlinkOk, runAccountDeletion } from './deletionSteps.js'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? ''

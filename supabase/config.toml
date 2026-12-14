@@ -7,5 +7,7 @@ verify_jwt = true
 entrypoint = "./functions/resolve-bakery-coords/index.ts"
 
 [functions.delete-account]
-verify_jwt = true
+# 게이트웨이 verify_jwt 는 새 JWT 서명 키(비대칭) 프로젝트와 호환되지 않을 수 있다 — 인증은 함수가
+# /auth/v1/user 로 직접 하므로(index.ts) 게이트웨이 검증을 끈다.
+verify_jwt = false
 entrypoint = "./functions/delete-account/index.ts"
