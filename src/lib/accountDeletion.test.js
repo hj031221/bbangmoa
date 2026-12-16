@@ -31,6 +31,31 @@ test('requestAccountDeletion — 401 인데 서버에 회원이 이미 없으면
   assert.deepEqual(res, { deleted: true, error: null })
 })
 
+test('requestAccountDeletion — 401 후 user_not_found 코드로 회원 부재를 확인한다', async () => {
+  const res = await requestAccountDeletion({
+    invoke: async () => ({ data: null, error: httpError(401) }),
+    getUser: async () => ({ data: { user: null }, error: { status: 403, code: 'user_not_found' } }),
+  })
+  assert.deepEqual(res, { deleted: true, error: null })
+})
+
+for (const userError of [
+  { status: 401, code: 'bad_jwt' },
+  { status: 403, code: 'session_not_found' },
+  { status: 403, message: 'Forbidden' },
+  { status: 404 },
+  { status: 429, code: 'over_request_rate_limit' },
+]) {
+  test(`requestAccountDeletion — 401 후 회원 조회 오류(${userError.code ?? userError.status})를 실패로 처리`, async () => {
+    const error = httpError(401)
+    const res = await requestAccountDeletion({
+      invoke: async () => ({ data: null, error }),
+      getUser: async () => ({ data: { user: null }, error: userError }),
+    })
+    assert.deepEqual(res, { deleted: false, error })
+  })
+}
+
 test('requestAccountDeletion — 401 이지만 회원이 아직 있으면 실패', async () => {
   const res = await requestAccountDeletion({
     invoke: async () => ({ data: null, error: httpError(401) }),
