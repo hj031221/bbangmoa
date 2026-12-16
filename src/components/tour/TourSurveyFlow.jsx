@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { useAppStore } from '../../store/useAppStore'
 import { Q0, Q1, BRANCHES } from '../../data/tourSurveyConfig'
 import { resolveBranch } from '../../lib/tourRecommend'
@@ -19,6 +20,11 @@ export default function TourSurveyFlow({ onComplete, onSkip, step, onStepChange,
   const branch = resolveBranch(answers)
   const question = step === 0 ? Q0 : step === 1 ? Q1 : BRANCHES[branch]?.questions[step - 2]
   const isLast = step === TOTAL_STEPS - 1
+
+  // 하단 선택지나 결과의 '다시 추천받기'에서 넘어와도 질문부터 보이게 한다.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [step])
 
   const choose = (optionId) => {
     const next = { ...answers, [question.id]: optionId }
