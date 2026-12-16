@@ -233,36 +233,36 @@ a{ color:var(--accent-text); }
 .bm-stat-block-label{ font-size:var(--bm-fs-body-sm); color:var(--bm-muted); margin-top:6px; }
 .bm-problem-body{ font-size:var(--bm-fs-body); line-height:1.8; color:var(--bm-muted); max-width:640px; margin:0 auto; }
 
-/* 3) 빵모아가 하는 일 (3 카드) */
+/* 3) 빵모아가 하는 일 */
 .bm-features{ padding:var(--bm-sp-7) var(--bm-sp-4); }
 .bm-features-grid{ display:grid; grid-template-columns:1fr; gap:var(--bm-sp-4); }
 .bm-feature-card2{ background:var(--bm-card); border-radius:var(--bm-radius-lg); padding:var(--bm-sp-5); box-shadow:var(--bm-shadow-md); text-align:center; }
-.bm-feature-card2-icon{ display:flex; align-items:center; justify-content:center; margin-bottom:var(--bm-sp-2); }
-.bm-feature-card2-icon svg{ display:block; width:56px; height:56px; }
+.bm-feature-card2-icon, .bm-persona-card-icon{ margin-bottom:var(--bm-sp-2); }
+.bm-feature-card2-icon svg, .bm-persona-card-icon svg{ display:block; width:56px; height:56px; margin:auto; }
 .bm-feature-card2-title{ font-size:var(--bm-fs-h3); font-weight:700; color:var(--bm-ink); margin-bottom:var(--bm-sp-2); }
 .bm-feature-card2-desc{ margin:0; font-size:var(--bm-fs-body-sm); color:var(--bm-muted); line-height:1.7; white-space:pre-line; }
 
-/* 4) 취향 추천은 이렇게 (STEP 1~4) */
+/* 4) 취향 추천은 이렇게 */
 .bm-how{ padding:var(--bm-sp-7) var(--bm-sp-4); }
-.bm-how-steps{ display:flex; flex-direction:column; }
+.bm-how-steps{ --step-size:42px; display:flex; flex-direction:column; }
 .bm-how-step{ display:flex; gap:var(--bm-sp-3); position:relative; padding-bottom:var(--bm-sp-5); }
 .bm-how-step:last-child{ padding-bottom:0; }
-.bm-how-step::after{ content:''; position:absolute; left:19px; top:40px; bottom:0; width:2px; background:var(--bm-line); }
+.bm-how-step::after{
+  content:''; position:absolute; left:calc(var(--step-size) / 2 - 1px); top:calc(var(--step-size) + 6px); bottom:6px;
+  border-left:2px dashed var(--bm-line);
+}
 .bm-how-step:last-child::after{ display:none; }
-.bm-how-step-num{ flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:var(--bm-accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; position:relative; z-index:1; }
+.bm-how-step-icon{ flex:none; width:var(--step-size); }
+.bm-how-step-icon svg{ display:block; width:100%; }
 .bm-how-step-body{ padding-top:4px; }
 .bm-how-step-tag{ font-size:12px; font-weight:700; color:var(--bm-accent-deep); margin-bottom:4px; }
-.bm-how-step-title{ display:flex; align-items:center; gap:8px; font-size:var(--bm-fs-body); font-weight:700; color:var(--bm-ink); margin-bottom:4px; }
-.bm-how-step-icon{ display:inline-flex; flex:0 0 auto; }
-.bm-how-step-icon svg{ display:block; width:34px; height:34px; }
+.bm-how-step-title{ font-size:var(--bm-fs-body); font-weight:700; color:var(--bm-ink); margin-bottom:4px; }
 .bm-how-step-desc{ margin:0; font-size:var(--bm-fs-body-sm); color:var(--bm-muted); line-height:1.6; }
 
 /* 5) 이런 분께 추천해요 */
 .bm-persona{ padding:var(--bm-sp-7) var(--bm-sp-4); }
 .bm-persona-grid{ display:grid; grid-template-columns:1fr; gap:var(--bm-sp-4); }
 .bm-persona-card{ background:var(--bm-card); border-radius:var(--bm-radius-lg); padding:var(--bm-sp-5); box-shadow:var(--bm-shadow-md); text-align:center; }
-.bm-persona-card-icon{ display:flex; align-items:center; justify-content:center; margin-bottom:var(--bm-sp-2); }
-.bm-persona-card-icon svg{ display:block; width:52px; height:52px; }
 .bm-persona-card-title{ font-size:var(--bm-fs-h3); font-weight:700; color:var(--bm-ink); margin-bottom:var(--bm-sp-2); }
 .bm-persona-card-desc{ margin:0; font-size:var(--bm-fs-body-sm); color:var(--bm-muted); line-height:1.7; }
 
@@ -416,11 +416,14 @@ a{ color:var(--accent-text); }
   .bm-features-grid{ grid-template-columns:repeat(3, 1fr); }
   .bm-persona-grid{ grid-template-columns:repeat(2, 1fr); }
 
-  .bm-how-steps{ flex-direction:row; gap:var(--bm-sp-4); position:relative; }
-  .bm-how-steps::before{ content:''; position:absolute; top:20px; left:40px; right:40px; height:2px; background:var(--bm-line); z-index:0; }
+  .bm-how-steps{ flex-direction:row; gap:var(--bm-sp-4); }
   .bm-how-step{ flex:1; flex-direction:column; align-items:center; text-align:center; padding-bottom:0; gap:var(--bm-sp-2); min-width:0; }
-  .bm-how-step::after{ display:none; }
-  .bm-how-step-title{ justify-content:center; }
+  .bm-how-step::after{
+    top:calc(var(--step-size) / 2); bottom:auto;
+    left:calc(50% + var(--step-size) / 2 + 12px);
+    width:calc(100% + var(--bm-sp-4) - var(--step-size) - 24px);
+    border-left:0; border-top:2px dashed var(--bm-line);
+  }
   .bm-how-step-desc{ max-width:200px; }
 }
 
