@@ -7,10 +7,8 @@ export default function SurveyOptionArt({ kind, questionId, optionIndex }) {
   if (!drawing) return null
   return (
     <span className="survey-option-art" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none" stroke="#C88742" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-        <path d={drawing[0]} fill="#F6C578" />
-        {drawing[2] && <path d={drawing[2]} fill="#EDA18A" />}
-        {drawing[1] && <path d={drawing[1]} />}
+      <svg viewBox="0 0 40 40" fill="none" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+        {drawing.map((layer, index) => <path key={index} {...layer} />)}
       </svg>
     </span>
   )
