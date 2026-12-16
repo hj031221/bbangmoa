@@ -242,14 +242,6 @@ export default function ProfileCard({ onAccountDeleted }) {
             </button>
           </div>
           {formError && <p className="friend-form-message">{formError}</p>}
-          <button
-            type="button"
-            className="delete-account-link"
-            onClick={() => setDeleteOpen(true)}
-            disabled={saving}
-          >
-            회원탈퇴 ›
-          </button>
         </form>
       ) : (
         <>
@@ -281,6 +273,15 @@ export default function ProfileCard({ onAccountDeleted }) {
           {copyError && <p className="friend-form-message">{copyError}</p>}
         </div>
       )}
+      {/* 편집 모드 안에 숨겨 두면 찾기 어려워 카드 맨 아래에 항상 둔다. 확인 모달이 한 번 더 막아 준다. */}
+      <button
+        type="button"
+        className="delete-account-link"
+        onClick={() => setDeleteOpen(true)}
+        disabled={saving}
+      >
+        회원탈퇴
+      </button>
       {deleteOpen && (
         <DeleteAccountModal
           onClose={() => setDeleteOpen(false)}

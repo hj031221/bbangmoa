@@ -1613,12 +1613,14 @@ a{ color:var(--accent-text); }
   .pil-footnote{order:2;padding:0 2px;font-size:.66rem;line-height:1.4;}
 }
 
-/* 회원탈퇴 — 프로필 편집 하단 링크 + 확인 모달(auth-modal 재사용) + 홈 완료 안내 */
+/* 회원탈퇴 — 프로필 카드 하단 텍스트 버튼 + 확인 모달(auth-modal 재사용) + 홈 완료 안내 */
 .delete-account-link{
-  align-self:flex-end; margin-top:6px; padding:4px 2px;
-  border:none; background:none; color:var(--muted); font-size:.78rem; text-decoration:underline;
+  margin-top:4px; padding:4px 8px;
+  border:none; background:none; color:var(--muted); font-size:.78rem; cursor:pointer;
+  transition:color .15s;
 }
-.delete-account-link:disabled{ opacity:.5; }
+.delete-account-link:hover:not(:disabled), .delete-account-link:focus-visible{ color:#C84B3C; }
+.delete-account-link:disabled{ opacity:.5; cursor:not-allowed; }
 .delete-account-list{
   margin:0; padding:14px 16px 14px 30px; width:100%; box-sizing:border-box;
   background:rgba(255,255,255,.55); border-radius:14px;
