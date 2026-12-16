@@ -1,36 +1,22 @@
-import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { FriendsIcon, HeartIcon, PaperIcon, PinIcon } from './PreviewIcons'
 
-const DELETED_ITEMS = [
-  '찜한 빵집',
-  '저장한 코스',
-  '빵 일기, 좋아요, 댓글',
-  '친구 목록',
-  '프로필 사진',
-  '스탬프 공유 링크',
-  '카카오 계정 연결도 해제돼요',
-]
-
-// 회원탈퇴 확인 모달. 로그인 모달(auth-modal)과 같은 글라스 카드 톤, body 포탈.
-// onConfirm(): Promise<{ error }> — 진행 중엔 닫기·중복 클릭을 막는다(요청 1회 보장).
-export default function DeleteAccountModal({ onClose, onConfirm }) {
+export default function DeleteAccountModal({ kakaoLinked, onClose, onConfirm }) {
   const [checked, setChecked] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const dialogRef = useRef(null)
   const pendingRef = useRef(false) // state 반영 전 연타도 막기 위한 동기 플래그
 
   const close = () => {
     if (!pendingRef.current) onClose()
   }
 
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && close()
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
+  // 네이티브 모달이 배경 조작을 막고 닫힐 때 열기 버튼으로 포커스를 돌려준다.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    dialog.showModal()
+    return () => dialog.close()
   }, [])
 
   const confirm = async () => {
@@ -38,36 +24,52 @@ export default function DeleteAccountModal({ onClose, onConfirm }) {
     pendingRef.current = true
     setPending(true)
     setError('')
-    const { error: err } = await onConfirm()
-    if (err) {
-      pendingRef.current = false
-      setPending(false)
-      setError('잠시 후 다시 시도해 주세요')
+    try {
+      const result = await onConfirm()
+      if (!result.error) return // 성공하면 부모가 홈으로 이동한다.
+    } catch (err) {
+      console.error('[회원탈퇴] 요청 실패', err)
     }
-    // 성공 시엔 부모가 화면을 이동시키며 모달을 언마운트한다.
+    pendingRef.current = false
+    setPending(false)
+    setError('잠시 후 다시 시도해 주세요.')
   }
 
-  return createPortal(
-    <div className="auth-modal-overlay" onClick={close}>
-      <div
-        className="auth-modal delete-account-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="delete-account-title"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button type="button" className="auth-modal-close" aria-label="닫기" onClick={close} disabled={pending}>
-          ✕
+  return (
+    <dialog
+      ref={dialogRef}
+      className="delete-account-modal"
+      aria-labelledby="delete-account-title"
+      aria-describedby="delete-account-warning"
+      onCancel={(e) => {
+        e.preventDefault()
+        close()
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close()
+      }}
+    >
+      <div className="delete-account-content">
+        <button type="button" className="delete-account-close" aria-label="닫기" onClick={close} disabled={pending}>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15" />
+          </svg>
         </button>
-        <div className="auth-modal-copy">
-          <h3 id="delete-account-title" className="auth-modal-title">정말 탈퇴하시겠어요?</h3>
-          <p className="auth-modal-sub">아래 정보가 모두 삭제되고 되돌릴 수 없어요.</p>
-        </div>
+        <svg width="56" height="48" viewBox="0 0 56 48" aria-hidden="true">
+          <path d="M5 38V17a10 10 0 0 1 15-9 10 10 0 0 1 16 0 10 10 0 0 1 15 9v21q0 6-6 6H11q-6 0-6-6Z"
+            fill="#FFF0E6" stroke="#F08360" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M28 15v10" stroke="#C54B34" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="28" cy="32" r="2.3" fill="#C54B34" />
+        </svg>
+        <h2 id="delete-account-title">빵모아를 탈퇴하시겠어요?</h2>
+        <p id="delete-account-warning">아래 정보가 모두 삭제되며 복구할 수 없어요.</p>
         <ul className="delete-account-list">
-          {DELETED_ITEMS.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
+          <li><HeartIcon />찜한 빵집과 저장한 코스</li>
+          <li><PaperIcon />빵 일기, 좋아요, 댓글</li>
+          <li><PinIcon />방문 스탬프와 공유 링크</li>
+          <li><FriendsIcon />프로필 사진과 친구 목록</li>
         </ul>
+        {kakaoLinked && <p className="delete-account-kakao">카카오 계정과 빵모아의 연결도 해제돼요.</p>}
         <label className="delete-account-check">
           <input
             type="checkbox"
@@ -77,17 +79,16 @@ export default function DeleteAccountModal({ onClose, onConfirm }) {
           />
           위 내용을 확인했어요
         </label>
-        {error && <p className="friend-form-message delete-account-error">{error}</p>}
+        {error && <p className="delete-account-error" role="alert">{error}</p>}
         <div className="delete-account-actions">
           <button type="button" className="ghost-btn" onClick={close} disabled={pending}>
             취소
           </button>
           <button type="button" className="danger-btn" onClick={confirm} disabled={!checked || pending}>
-            {pending ? '처리 중…' : '탈퇴하기'}
+            {pending ? '탈퇴 처리 중…' : '탈퇴하기'}
           </button>
         </div>
       </div>
-    </div>,
-    document.body,
+    </dialog>
   )
 }

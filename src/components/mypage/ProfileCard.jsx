@@ -5,6 +5,7 @@ import { getDisplayName } from '../../lib/displayName'
 import { getAvatarUrl } from '../../lib/avatarUrl'
 import { buildInviteLink } from '../../lib/inviteLink'
 import DeleteAccountModal from './DeleteAccountModal'
+import PreviewChevron from './PreviewChevron'
 
 // 마이페이지 왼쪽 프로필 카드. 아바타 이미지 업로드(갤러리/파일) + 닉네임 편집.
 // 아바타는 avatars 버킷 {uid}/avatar.jpg 에 저장되고 user_metadata.custom_avatar_url(자기 화면 원본) +
@@ -273,17 +274,23 @@ export default function ProfileCard({ onAccountDeleted }) {
           {copyError && <p className="friend-form-message">{copyError}</p>}
         </div>
       )}
-      {/* 편집 모드 안에 숨겨 두면 찾기 어려워 카드 맨 아래에 항상 둔다. 확인 모달이 한 번 더 막아 준다. */}
       <button
         type="button"
         className="delete-account-link"
+        aria-haspopup="dialog"
         onClick={() => setDeleteOpen(true)}
         disabled={saving}
       >
-        회원탈퇴
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <circle cx="9" cy="7" r="4" />
+          <path d="M2 21v-1a7 6 0 0 1 14 0v1M16 11h6" />
+        </svg>
+        회원 탈퇴
+        <PreviewChevron />
       </button>
       {deleteOpen && (
         <DeleteAccountModal
+          kakaoLinked={user?.identities?.some((identity) => identity.provider === 'kakao')}
           onClose={() => setDeleteOpen(false)}
           onConfirm={async () => {
             const result = await deleteAccount()
