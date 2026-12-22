@@ -4,13 +4,19 @@ import { useFriends } from '../../hooks/useFriends'
 import { getDisplayName } from '../../lib/displayName'
 import { getAvatarUrl } from '../../lib/avatarUrl'
 import { buildInviteLink } from '../../lib/inviteLink'
+import DeleteAccountModal from './DeleteAccountModal'
+import PreviewChevron from './PreviewChevron'
 
 // 마이페이지 왼쪽 프로필 카드. 아바타 이미지 업로드(갤러리/파일) + 닉네임 편집.
 // 아바타는 avatars 버킷 {uid}/avatar.jpg 에 저장되고 user_metadata.custom_avatar_url(자기 화면 원본) +
 // profiles.avatar_url(친구 화면 미러) 에 URL 이 미러링된다. getAvatarUrl 이 최우선으로 읽는다.
 // 사진/닉네임 변경은 편집 모드에서 임시 상태로만 두고 "저장" 버튼에서 함께 커밋한다.
-export default function ProfileCard() {
-  const { user, updateNickname, updateAvatar, removeAvatar, syncAvatarMirror, syncNicknameMirror } = useAuth()
+// onAccountDeleted: 탈퇴 성공 후 호출 — 부모가 홈으로 보내고 완료 안내를 띄운다.
+export default function ProfileCard({ onAccountDeleted }) {
+  const {
+    user, updateNickname, updateAvatar, removeAvatar, syncAvatarMirror, syncNicknameMirror, deleteAccount,
+  } = useAuth()
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const { friendCode } = useFriends()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
@@ -267,6 +273,34 @@ export default function ProfileCard() {
           </div>
           {copyError && <p className="friend-form-message">{copyError}</p>}
         </div>
+      )}
+      <button
+        type="button"
+        className="delete-account-link"
+        aria-haspopup="dialog"
+        onClick={() => setDeleteOpen(true)}
+        disabled={saving}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <circle cx="9" cy="7" r="4" />
+          <path d="M2 21v-1a7 6 0 0 1 14 0v1M16 11h6" />
+        </svg>
+        회원 탈퇴
+        <PreviewChevron />
+      </button>
+      {deleteOpen && (
+        <DeleteAccountModal
+          kakaoLinked={user?.identities?.some((identity) => identity.provider === 'kakao')}
+          onClose={() => setDeleteOpen(false)}
+          onConfirm={async () => {
+            const result = await deleteAccount()
+            if (!result.error) {
+              setDeleteOpen(false)
+              onAccountDeleted?.()
+            }
+            return result
+          }}
+        />
       )}
     </div>
   )

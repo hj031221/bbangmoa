@@ -190,6 +190,10 @@ a{ color:var(--accent-text); }
 /* 공용 버튼 */
 .bm-btn-primary{ border:none; text-decoration:none; display:inline-block; background:var(--bm-accent); color:#fff; font-size:var(--bm-fs-body); font-weight:700; padding:15px 28px; border-radius:var(--bm-radius-pill); box-shadow:0 10px 22px rgba(249,118,88,.32); }
 
+/* 서비스 소개의 설명과 소제목만 진하게 유지하고 메뉴와 아이콘의 색은 그대로 둔다. */
+.bm-landing[data-view="info"] > :is(section, .bm-footer){ --bm-muted:var(--brown); }
+.bm-landing[data-view="info"] :is(.bm-eyebrow, .bm-how-step-tag, .bm-badge){ color:#AD4626; }
+
 /* 공용 섹션 헤더(eyebrow + h2) */
 .bm-section-head{ text-align:center; max-width:640px; margin:0 auto var(--bm-sp-5); }
 .bm-eyebrow{ font-size:var(--bm-fs-small); font-weight:700; color:var(--bm-accent); letter-spacing:1px; margin-bottom:var(--bm-sp-1); }
@@ -233,36 +237,36 @@ a{ color:var(--accent-text); }
 .bm-stat-block-label{ font-size:var(--bm-fs-body-sm); color:var(--bm-muted); margin-top:6px; }
 .bm-problem-body{ font-size:var(--bm-fs-body); line-height:1.8; color:var(--bm-muted); max-width:640px; margin:0 auto; }
 
-/* 3) 빵모아가 하는 일 (3 카드) */
+/* 3) 빵모아가 하는 일 */
 .bm-features{ padding:var(--bm-sp-7) var(--bm-sp-4); }
 .bm-features-grid{ display:grid; grid-template-columns:1fr; gap:var(--bm-sp-4); }
 .bm-feature-card2{ background:var(--bm-card); border-radius:var(--bm-radius-lg); padding:var(--bm-sp-5); box-shadow:var(--bm-shadow-md); text-align:center; }
-.bm-feature-card2-icon{ display:flex; align-items:center; justify-content:center; margin-bottom:var(--bm-sp-2); }
-.bm-feature-card2-icon svg{ display:block; width:56px; height:56px; }
+.bm-feature-card2-icon, .bm-persona-card-icon{ margin-bottom:var(--bm-sp-2); }
+.bm-feature-card2-icon svg, .bm-persona-card-icon svg{ display:block; width:56px; height:56px; margin:auto; }
 .bm-feature-card2-title{ font-size:var(--bm-fs-h3); font-weight:700; color:var(--bm-ink); margin-bottom:var(--bm-sp-2); }
 .bm-feature-card2-desc{ margin:0; font-size:var(--bm-fs-body-sm); color:var(--bm-muted); line-height:1.7; white-space:pre-line; }
 
-/* 4) 취향 추천은 이렇게 (STEP 1~4) */
+/* 4) 취향 추천은 이렇게 */
 .bm-how{ padding:var(--bm-sp-7) var(--bm-sp-4); }
-.bm-how-steps{ display:flex; flex-direction:column; }
+.bm-how-steps{ --step-size:42px; display:flex; flex-direction:column; }
 .bm-how-step{ display:flex; gap:var(--bm-sp-3); position:relative; padding-bottom:var(--bm-sp-5); }
 .bm-how-step:last-child{ padding-bottom:0; }
-.bm-how-step::after{ content:''; position:absolute; left:19px; top:40px; bottom:0; width:2px; background:var(--bm-line); }
+.bm-how-step::after{
+  content:''; position:absolute; left:calc(var(--step-size) / 2 - 1px); top:calc(var(--step-size) + 6px); bottom:6px;
+  border-left:2px dashed var(--bm-line);
+}
 .bm-how-step:last-child::after{ display:none; }
-.bm-how-step-num{ flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:var(--bm-accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; position:relative; z-index:1; }
+.bm-how-step-icon{ flex:none; width:var(--step-size); }
+.bm-how-step-icon svg{ display:block; width:100%; }
 .bm-how-step-body{ padding-top:4px; }
 .bm-how-step-tag{ font-size:12px; font-weight:700; color:var(--bm-accent-deep); margin-bottom:4px; }
-.bm-how-step-title{ display:flex; align-items:center; gap:8px; font-size:var(--bm-fs-body); font-weight:700; color:var(--bm-ink); margin-bottom:4px; }
-.bm-how-step-icon{ display:inline-flex; flex:0 0 auto; }
-.bm-how-step-icon svg{ display:block; width:34px; height:34px; }
+.bm-how-step-title{ font-size:var(--bm-fs-body); font-weight:700; color:var(--bm-ink); margin-bottom:4px; }
 .bm-how-step-desc{ margin:0; font-size:var(--bm-fs-body-sm); color:var(--bm-muted); line-height:1.6; }
 
 /* 5) 이런 분께 추천해요 */
 .bm-persona{ padding:var(--bm-sp-7) var(--bm-sp-4); }
 .bm-persona-grid{ display:grid; grid-template-columns:1fr; gap:var(--bm-sp-4); }
 .bm-persona-card{ background:var(--bm-card); border-radius:var(--bm-radius-lg); padding:var(--bm-sp-5); box-shadow:var(--bm-shadow-md); text-align:center; }
-.bm-persona-card-icon{ display:flex; align-items:center; justify-content:center; margin-bottom:var(--bm-sp-2); }
-.bm-persona-card-icon svg{ display:block; width:52px; height:52px; }
 .bm-persona-card-title{ font-size:var(--bm-fs-h3); font-weight:700; color:var(--bm-ink); margin-bottom:var(--bm-sp-2); }
 .bm-persona-card-desc{ margin:0; font-size:var(--bm-fs-body-sm); color:var(--bm-muted); line-height:1.7; }
 
@@ -416,11 +420,14 @@ a{ color:var(--accent-text); }
   .bm-features-grid{ grid-template-columns:repeat(3, 1fr); }
   .bm-persona-grid{ grid-template-columns:repeat(2, 1fr); }
 
-  .bm-how-steps{ flex-direction:row; gap:var(--bm-sp-4); position:relative; }
-  .bm-how-steps::before{ content:''; position:absolute; top:20px; left:40px; right:40px; height:2px; background:var(--bm-line); z-index:0; }
+  .bm-how-steps{ flex-direction:row; gap:var(--bm-sp-4); }
   .bm-how-step{ flex:1; flex-direction:column; align-items:center; text-align:center; padding-bottom:0; gap:var(--bm-sp-2); min-width:0; }
-  .bm-how-step::after{ display:none; }
-  .bm-how-step-title{ justify-content:center; }
+  .bm-how-step::after{
+    top:calc(var(--step-size) / 2); bottom:auto;
+    left:calc(50% + var(--step-size) / 2 + 12px);
+    width:calc(100% + var(--bm-sp-4) - var(--step-size) - 24px);
+    border-left:0; border-top:2px dashed var(--bm-line);
+  }
   .bm-how-step-desc{ max-width:200px; }
 }
 
@@ -434,14 +441,15 @@ a{ color:var(--accent-text); }
 .survey-option{ padding:16px 20px; border:1.5px solid var(--line); border-radius:20px; background:var(--card); text-align:left; font-size:1rem; font-weight:600; color:var(--ink); box-shadow:0 8px 20px rgba(76,49,13,.06); transition:.15s; }
 .survey-option.selected{ border-color:var(--accent); background:var(--card2); box-shadow:0 8px 20px rgba(249,118,88,.18); }
 .survey-option{ display:flex; align-items:center; gap:18px; }
-.survey-option-art{ display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:50%; background:#FFF2D9; }
-.survey-option-art svg{ width:28px; height:28px; }
+.survey-option-art{ display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; }
+.survey-option-art svg{ width:34px; height:34px; }
+.survey-option.selected .survey-option-art{ border-radius:50%; background:var(--card); }
 .survey-option-label{ min-width:0; line-height:1.6; }
 .survey-option:focus-visible{ outline:3px solid var(--accent-text); outline-offset:3px; }
 @media (max-width:600px){
   .survey-option{ gap:12px; padding:12px 14px; }
   .survey-option-art{ flex-basis:36px; width:36px; height:36px; }
-  .survey-option-art svg{ width:25px; height:25px; }
+  .survey-option-art svg{ width:30px; height:30px; }
 }
 .survey-nav{ display:flex; align-items:center; justify-content:space-between; margin-top:28px; }
 /* 이슈 #60 검토 — "이전"/"건너뛰고 결과 보기"가 38px라는 제보와 달리, 실측(getBoundingClientRect)
@@ -959,7 +967,7 @@ a{ color:var(--accent-text); }
 .mypage-home-heading{ margin:6px 0 20px; }
 .mypage-home-heading h2{ margin:0 0 6px; color:var(--brown); }
 .mypage-home-heading p{ margin:0; color:var(--muted); font-size:.9rem; }
-.mypage-profile{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:340px; border:1px solid var(--line); border-radius:16px; padding:24px 16px; background:var(--card); text-align:center; }
+.mypage-profile{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:340px; border:1px solid var(--line); border-radius:16px; padding:24px 16px 0; background:var(--card); text-align:center; }
 .mypage-avatar{ width:80px; height:80px; border-radius:50%; background:var(--gold); color:#fff; font-size:1.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; }
 .mypage-avatar img, .friend-avatar img{ width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; }
 .mypage-name{ margin:0; color:var(--brown); }
@@ -1611,4 +1619,62 @@ a{ color:var(--accent-text); }
   .pil-panel-actions .pil-save-btn{min-height:40px;font-size:.8rem;}
   .pil-panel-actions .pil-limit-notice{flex-basis:100%;}
   .pil-footnote{order:2;padding:0 2px;font-size:.66rem;line-height:1.4;}
+}
+
+/* 회원 탈퇴 — 친구 초대와 구분되는 프로필 카드 하단 메뉴 */
+.delete-account-link{
+  display:grid; grid-template-columns:18px minmax(0, 1fr) 18px; align-items:center; gap:6px;
+  width:100%; min-height:50px; text-align:center;
+  margin-top:6px; padding:8px 4px; border:0; border-top:1px solid #F0E3D6;
+  background:none; color:#826F60; font-size:.875rem;
+  transition:color .15s;
+}
+.delete-account-link .mypage-preview-chevron{ justify-self:end; width:6px; height:12px; color:inherit; }
+.delete-account-link:is(:hover,:focus-visible):enabled{ color:#B74230; }
+.delete-account-link:disabled, .delete-account-modal button:disabled{ cursor:not-allowed; }
+.delete-account-link:disabled, .delete-account-close:disabled, .delete-account-actions .ghost-btn:disabled{ opacity:.55; }
+.delete-account-link:focus-visible{ outline:2px solid var(--accent-text); outline-offset:-3px; border-radius:12px; }
+.delete-account-modal :focus-visible{ outline:2px solid var(--accent-text); outline-offset:2px; }
+
+/* 내부 여백은 content에 두어 모달 바깥 클릭과 구분한다. */
+body:has(.delete-account-modal[open]){ overflow:hidden; }
+.delete-account-modal{
+  width:min(400px, 100% - 32px); max-width:none; max-height:calc(100dvh - 32px);
+  overflow-y:auto; overscroll-behavior:contain; padding:0; border:0; border-radius:24px;
+  background:var(--card); color:var(--brown); box-shadow:0 20px 60px rgba(74,53,32,.22);
+}
+.delete-account-modal::backdrop{
+  background:rgba(59,38,19,.32); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+}
+.delete-account-content{ position:relative; padding:28px clamp(18px, 6vw, 28px) 24px; text-align:center; }
+.delete-account-close{
+  position:absolute; top:8px; right:8px; display:grid; place-items:center;
+  width:44px; height:44px; border:0; border-radius:50%; background:none; color:var(--brown);
+}
+.delete-account-close:hover:enabled{ background:#FFF6ED; }
+.delete-account-content h2{ margin:10px 0 6px; color:var(--ink); font-size:1.3rem; line-height:1.3; }
+.delete-account-content p{ margin:0; line-height:1.5; font-size:.875rem; text-wrap:pretty; }
+.delete-account-list{
+  display:grid; gap:10px; margin:18px 0 0; padding:16px 18px; list-style:none;
+  border-radius:16px; background:#FFF7EB; font-size:.925rem; line-height:1.45; text-align:left;
+}
+.delete-account-list li{ display:flex; align-items:center; gap:10px; }
+.delete-account-list svg{ flex:none; width:20px; height:18px; }
+.delete-account-content .delete-account-kakao{ margin-top:10px; font-size:.8125rem; }
+.delete-account-check{
+  display:flex; align-items:center; justify-content:center; gap:9px; min-height:44px;
+  margin:10px 0; font-size:.94rem; color:var(--ink); font-weight:600; cursor:pointer;
+}
+.delete-account-check input{ flex:none; width:20px; height:20px; margin:0; accent-color:#BB4433; cursor:inherit; }
+.delete-account-content .delete-account-error{ margin-bottom:12px; color:#AA3324; }
+.delete-account-actions{ display:flex; gap:10px; }
+.delete-account-actions > button{ flex:1; min-height:46px; padding:10px 6px; border-radius:999px; font-weight:700; }
+.delete-account-actions .danger-btn{ border:0; background:#BC4432; color:#fff; }
+.delete-account-actions .danger-btn:hover:enabled{ background:#A63726; }
+.delete-account-actions .danger-btn:disabled{ background:#EEEAE6; color:#786C61; }
+.account-deleted-notice{
+  position:fixed; top:84px; left:50%; transform:translateX(-50%); z-index:150;
+  width:max-content; max-width:calc(100% - 32px); margin:0; padding:12px 20px; border-radius:999px;
+  background:var(--brown); color:#fff; font-size:.9rem; font-weight:600;
+  box-shadow:0 10px 30px rgba(74,53,32,.25);
 }

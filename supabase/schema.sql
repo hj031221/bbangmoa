@@ -2,6 +2,11 @@
 -- Supabase 프로젝트 생성 후 SQL Editor 에 그대로 붙여넣어 실행하세요.
 -- (CLI/마이그레이션 도구는 아직 이 프로젝트에 연결돼 있지 않아 수동 실행 방식입니다.)
 
+-- 2026-12-14: 새 Supabase 프로젝트는 public 테이블 기본 권한을 주지 않는다. 아래 파일의 revoke/컬럼 grant 들은
+-- 예전 부트스트랩의 기본 grant 를 전제로 하므로, 이후 만들어지는 테이블이 그 기본값을 물려받게 먼저 되살린다.
+-- (이미 이 파일을 실행한 프로젝트는 supabase/grants_restore.sql 을 한 번 실행한다.)
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+
 create table if not exists saved_bakeries (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,

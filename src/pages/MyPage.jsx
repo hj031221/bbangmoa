@@ -15,7 +15,7 @@ import VisitStampBand from '../components/mypage/VisitStampBand'
 // panel 이 'home' 이 아니면 해당 패널만 전체 화면으로 보여주고 '‹' 로 home 으로 돌아간다.
 // friend 가 설정돼 있으면 friendBakeries/friendCourses/friendDiary 패널이 그 친구 데이터를
 // 읽기 전용으로 보여준다(SavedBakeriesPanel 등을 targetUserId+readOnly 로 그대로 재사용).
-export default function MyPage({ pageState, onPageChange, onBack, onLoadCourse, onViewBakeryOnMap }) {
+export default function MyPage({ pageState, onPageChange, onBack, onLoadCourse, onViewBakeryOnMap, onAccountDeleted }) {
   const { user, loading } = useAuth()
   const { panel, friend } = pageState
   const setPanel = (panel) => onPageChange({ ...pageState, panel })
@@ -136,7 +136,7 @@ export default function MyPage({ pageState, onPageChange, onBack, onLoadCourse, 
 
   return (
     <div className="mypage-home">
-      <ProfileCard />
+      <ProfileCard onAccountDeleted={onAccountDeleted} />
       <div className="mypage-home-main">
         <div className="mypage-home-heading">
           <h2>마이페이지</h2>

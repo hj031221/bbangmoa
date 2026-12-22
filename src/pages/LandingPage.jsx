@@ -48,6 +48,8 @@ export default function LandingPage() {
   const [tourSelectedId, setTourSelectedId] = useState(null) // hub 진입 시 바로 선택할 관광지
   const [tourHubFromReveal, setTourHubFromReveal] = useState(false) // 결과 카드 → 상세로 진입했는가(뒤로가기 목적지 판단)
   const [breadStep, setBreadStep] = useState(0)
+  // 회원탈퇴 직후 홈에 한 번 띄우는 안내. 페이지 새로고침 없이 이동하므로 메모리 상태로 충분하다.
+  const [accountDeletedNotice, setAccountDeletedNotice] = useState(false)
   const [tourStep, setTourStep] = useState(0)
   const [browseMap, setBrowseMap] = useState(MAP_STATE_DEFAULTS)
   const [resultMap, setResultMap] = useState(MAP_STATE_DEFAULTS)
@@ -314,6 +316,16 @@ export default function LandingPage() {
   const goHome = () => {
     navigateToView('home')
   }
+  const handleAccountDeleted = () => {
+    setAccountDeletedNotice(true)
+    goHome()
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  useEffect(() => {
+    if (!accountDeletedNotice) return
+    const timer = setTimeout(() => setAccountDeletedNotice(false), 4000)
+    return () => clearTimeout(timer)
+  }, [accountDeletedNotice])
   // "다른 빵 고르기"(빵 종류 바로가기로 들어온 리빌 화면의 재시도 버튼) — 설문을 거치지
   // 않고 골랐던 거라 홈으로 내보낼 이유가 없다. 칩 선택 화면(SurveyFlow step 0)으로 돌아간다.
   const pickAnotherBread = () => {
@@ -444,7 +456,7 @@ export default function LandingPage() {
 
       {view === 'mypage' && (
         <div className="page">
-          <MyPage key={myPageResetKey} pageState={myPage} onPageChange={(next) => pushSubState({ myPage: next })} onBack={backInMyPage} onLoadCourse={loadCourseIntoPilgrimage} onViewBakeryOnMap={viewBakeryOnMap} />
+          <MyPage key={myPageResetKey} pageState={myPage} onPageChange={(next) => pushSubState({ myPage: next })} onBack={backInMyPage} onLoadCourse={loadCourseIntoPilgrimage} onViewBakeryOnMap={viewBakeryOnMap} onAccountDeleted={handleAccountDeleted} />
         </div>
       )}
 
@@ -476,6 +488,9 @@ export default function LandingPage() {
 
       {isHome && (
         <div className="bm-home">
+          {accountDeletedNotice && (
+            <p className="account-deleted-notice" role="status">탈퇴가 완료됐어요</p>
+          )}
           <MainHero
             onStart={startTest}
             onOpenMap={() => openBakeryMap()}

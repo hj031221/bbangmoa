@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase, supabaseEnabled } from '../lib/supabase'
 import { resizeToSquareJpeg } from '../lib/avatarImage'
+import { requestAccountDeletion } from '../lib/accountDeletion'
 
 // 구글/카카오 로그인 상태 훅. Supabase 키 미설정 시엔 항상 로그아웃 상태로 동작한다.
 //
@@ -199,8 +200,27 @@ export function useAuth() {
     return { error: null }
   }
 
+  // 회원탈퇴. 실제 삭제(아바타·카카오 연결 해제·회원 + cascade 데이터)는 delete-account Edge Function 이 한다.
+  // 결과 해석(응답 유실 후 재시도의 401 처리 포함)은 lib/accountDeletion.js.
+  // 성공하면 서버에서 회원이 이미 지워졌으므로 로컬 세션만 정리한다(scope:'local').
+  const deleteAccount = async () => {
+    if (!supabase) return { error: new Error('로그인이 필요해요.') }
+    const { deleted, error } = await requestAccountDeletion({
+      invoke: () => supabase.functions.invoke('delete-account', { method: 'POST' }),
+      getUser: () => supabase.auth.getUser(),
+    })
+    if (!deleted) {
+      console.error('[회원탈퇴] 실패', error)
+      return { error }
+    }
+    await supabase.auth.signOut({ scope: 'local' })
+    setUser(null)
+    return { error: null }
+  }
+
   return {
     user, loading, signInWithGoogle, signInWithKakao, signOut,
     updateNickname, updateAvatar, removeAvatar, syncAvatarMirror, syncNicknameMirror,
+    deleteAccount,
   }
 }

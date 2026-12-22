@@ -5,6 +5,16 @@ import { Q0, Q1 as TOUR_Q1, BRANCHES as TOUR_BRANCHES } from './tourSurveyConfig
 import { SURVEY_ILLUSTRATIONS } from './surveyIllustrations.js'
 import { SURVEY_ILLUSTRATION_PATHS } from './surveyIllustrationPaths.js'
 
+test('설문 아이콘의 각 레이어는 유효한 색과 경로를 가진다', () => {
+  for (const [key, layers] of Object.entries(SURVEY_ILLUSTRATION_PATHS)) {
+    assert.ok(layers.length > 0, key)
+    for (const layer of layers) {
+      assert.match(layer.d, /^[Mm]/, key)
+      assert.ok(layer.fill || (layer.stroke && layer.strokeWidth > 0), key)
+    }
+  }
+})
+
 for (const [kind, questions] of [
   ['bread', [Q1, ...Object.values(BRANCHES).flatMap(b => b.questions)]],
   ['tour', [Q0, TOUR_Q1, ...Object.values(TOUR_BRANCHES).flatMap(b => b.questions)]],
